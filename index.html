@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decálogo Ético Profesional - Ingeniero de Software</title>
+<link rel="stylesheet" href="https://unpkg.com/@knadh/oat/oat.min.css">
+<script src="https://unpkg.com/@knadh/oat/oat.min.js" defer></script>
+<style>
+:root {
+  --background: #f5f7fa;
+  --foreground: #1d1d1f;
+  --primary: #007aff;
+  --primary-foreground: #ffffff;
+  --muted: #ffffff;
+  --muted-foreground: #6e6e73;
+  --accent: #e8edf2;
+  --border: #d2d2d7;
+  --nav-background: rgba(255, 255, 255, 0.8);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Navigation Menu */
+.nav-toggle {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 1000;
+  width: 48px;
+  height: 48px;
+  background: var(--nav-background);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.nav-toggle:hover {
+  background: #ffffff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.nav-toggle span {
+  width: 20px;
+  height: 2px;
+  background: var(--foreground);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.nav-toggle.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.nav-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+}
+
+.nav-menu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 320px;
+  height: 100vh;
+  background: var(--nav-background);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border-left: 1px solid var(--border);
+  z-index: 999;
+  padding: 6rem 2rem 2rem;
+  overflow-y: auto;
+  transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.nav-menu.active {
+  right: 0;
+}
+
+.nav-section {
+  margin-bottom: 2rem;
+}
+
+.nav-section-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted-foreground);
+  margin-bottom: 0.75rem;
+  padding-left: 0.5rem;
+}
+
+.nav-menu a {
+  display: block;
+  padding: 0.75rem 0.5rem;
+  color: var(--foreground);
+  text-decoration: none;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  border-radius: 8px;
+}
+
+.nav-menu a:hover {
+  background: var(--accent);
+  color: var(--primary);
+  padding-left: 1rem;
+}
+
+.nav-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 998;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.nav-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (max-width: 768px) {
+  .nav-menu {
+    width: 280px;
+  }
+}
+
+/* Hero Section */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  background: linear-gradient(180deg, #e8f4fd 0%, #f5f7fa 100%);
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #007aff 0%, #5ac8fa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero .subtitle {
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  font-weight: 300;
+  color: #6e6e73;
+  margin-bottom: 0.5rem;
+}
+
+.hero .meta {
+  font-size: 1rem;
+  color: #86868b;
+  margin-top: 2rem;
+}
+
+/* Section Container */
+.section {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 8rem 2rem;
+  scroll-margin-top: 2rem;
+}
+
+.section-narrow {
+  max-width: 980px;
+}
+
+/* Section Headers */
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.section-header h2 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+
+.section-header .tagline {
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  color: #86868b;
+  font-weight: 300;
+}
+
+/* Category Badge */
+.category-badge {
+  display: inline-block;
+  padding: 0.5rem 1.5rem;
+  background: var(--muted);
+  border-radius: 50px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 2rem;
+}
+
+/* Principle Card */
+.principle-card {
+  background: var(--muted);
+  border-radius: 18px;
+  padding: 3rem 2rem;
+  margin-bottom: 3rem;
+  border: 1px solid var(--border);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.principle-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.principle-number {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+
+.principle-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--foreground);
+}
+
+.principle-description {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: #6e6e73;
+}
+
+.principle-image {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  margin: 2rem auto;
+  display: block;
+  border-radius: 12px;
+}
+
+/* Grid Layout */
+.grid {
+  display: grid;
+  gap: 3rem;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.grid-two {
+  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+}
+
+/* Summary Section */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 4rem;
+}
+
+.summary-card {
+  background: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+
+.summary-card h3 {
+  font-size: 1.75rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+}
+
+.summary-card p {
+  font-size: 1rem;
+  color: #6e6e73;
+  line-height: 1.6;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+.footer p {
+  color: #86868b;
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .section {
+    padding: 4rem 1.5rem;
+  }
+  
+  .principle-card {
+    padding: 2rem 1.5rem;
+  }
+  
+  .grid-two {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Fade-in animation on scroll */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.principle-card {
+  animation: fadeInUp 0.6s ease-out;
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation Toggle -->
+<button class="nav-toggle" id="navToggle" aria-label="Menu de navegación">
+  <span></span>
+  <span></span>
+  <span></span>
+  
+</button>
+
+<!-- Navigation Overlay -->
+<div class="nav-overlay" id="navOverlay"></div>
+
+<!-- Navigation Menu -->
+<nav class="nav-menu" id="navMenu">
+  <div class="nav-section">
+    <div class="nav-section-title">Ética Personal</div>
+    <a href="#principio1">01. Integridad y honestidad</a>
+    <a href="#principio2">02. Responsabilidad personal</a>
+    <a href="#principio3">03. Desarrollo continuo</a>
+  </div>
+  
+  <div class="nav-section">
+    <div class="nav-section-title">Ética Social</div>
+    <a href="#principio4">04. Diversidad cultural</a>
+    <a href="#principio5">05. Bienestar social</a>
+    <a href="#principio6">06. Justicia y equidad</a>
+  </div>
+  
+  <div class="nav-section">
+    <div class="nav-section-title">Ética Profesional</div>
+    <a href="#principio7">07. Interés público</a>
+    <a href="#principio8">08. Servir al cliente</a>
+    <a href="#principio9">09. Calidad del producto</a>
+    <a href="#principio10">10. Juicio independiente</a>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+  <h1>Decálogo Ético Profesional</h1>
+  <p class="subtitle">Código de Conducta del Ingeniero de Software</p>
+</section>
+
+<!-- Introduction -->
+<section class="section section-narrow">
+  <div class="section-header">
+    <h2>Un compromiso integral</h2>
+    <p class="tagline">
+      10 principios fundamentales que guían la conducta profesional, 
+      personal y social del ingeniero de software en México
+    </p>
+  </div>
+</section>
+
+<!-- Ética Personal -->
+<section class="section">
+  <div style="text-align: center; margin-bottom: 5rem;">
+    <span class="category-badge">1-3 • Ética Personal</span>
+    <h2 class="section-header" style="margin-top: 1rem;">
+      <span style="font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700;">Valores que fortalecen mi identidad</span>
+    </h2>
+  </div>
+
+  <div class="principle-card" id="principio1">
+    <div class="principle-number">01</div>
+    <h3 class="principle-title">Integridad y honestidad</h3>
+    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/ee63eabc-0ec7-4a43-a12c-c73757b98b1d.png" alt="Integridad" class="principle-image">
+    <p class="principle-description">
+      La integridad implica actuar con sinceridad y mantener congruencia entre lo que pienso, 
+      digo y hago. Aunque existen reglas que guían nuestro comportamiento, al final depende de 
+      nuestro criterio personal practicarlas o no. La integridad es ese fundamento que nos permite 
+      construir confianza profesional, aunque no siempre es fácil mantenerla cuando las circunstancias 
+      nos ponen a prueba. Es el valor que nos define como profesionales y como personas.
+    </p>
+  </div>
+
+  <div class="principle-card" id="principio2">
+    <div class="principle-number">02</div>
+    <h3 class="principle-title">Responsabilidad personal</h3>
+    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/49ea354b-1c70-4952-891b-f222d1f9f9f0.png" alt="Responsabilidad" class="principle-image">
+    <p class="principle-description">
+      La responsabilidad personal significa asumir las consecuencias de nuestras decisiones 
+      y compromisos. En parte, la falta de consecuencias por nuestros actos fomenta que las 
+      reglas no se respeten, y esto explica en gran medida los comportamientos no éticos. 
+      Reconocer nuestros errores, aprender de ellos y mejorar constantemente no solo beneficia 
+      nuestro trabajo sino también el ambiente del equipo. Al final, somos responsables de 
+      nuestras acciones sin importar las circunstancias externas.
+    </p>
+  </div>
+
+  <div class="principle-card" id="principio3">
+    <div class="principle-number">03</div>
+    <h3 class="principle-title">Desarrollo continuo</h3>
+    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/cb363500-e43a-4fe2-9ab9-0b8eeccd885d.png" alt="Desarrollo" class="principle-image">
+    <p class="principle-description">
+      El desarrollo continuo es fundamental en un campo que evoluciona tan rápidamente como 
+      la ingeniería de software. Creo que el compromiso con nuestro crecimiento profesional 
+      no es opcional sino necesario. Esto implica invertir tiempo en educación continua, 
+      mantenerse al día con las nuevas tecnologías y, lo que me parece igualmente importante, 
+      compartir ese conocimiento con la comunidad. El aprendizaje constante nos permite no 
+      quedarnos atrás y seguir siendo relevantes en nuestra profesión.
+    </p>
+  </div>
+</section>
+
+<!-- Ética Social -->
+<section class="section" style="background: var(--muted);">
+  <div style="text-align: center; margin-bottom: 5rem;">
+    <span class="category-badge">4-6 • Ética Social</span>
+    <h2 class="section-header" style="margin-top: 1rem;">
+      <span style="font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700;">Mi compromiso con la sociedad mexicana</span>
+    </h2>
+  </div>
+
+  <div class="principle-card" id="principio4">
+    <div class="principle-number">04</div>
+    <h3 class="principle-title">Respeto a la diversidad cultural</h3>
+    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/19f947f6-533f-423e-9c15-3766fc0c79c7.png" alt="Diversidad" class="principle-image">
+    <p class="principle-description">
+      México es un país multicultural y esa diversidad debe reflejarse en las soluciones 
+      tecnológicas que creamos. Aunque no siempre es evidente, la discriminación existe de 
+      muchas formas: en "las miradas" de la gente, en cómo nos tratan según nuestra apariencia 
+      o procedencia. Como ingenieros de software, tenemos la responsabilidad de crear sistemas 
+      inclusivos que consideren la diversidad lingüística, cultural y de capacidades. El respeto 
+      al derecho ajeno es la paz, y eso aplica también en el diseño tecnológico.
+    </p>
+  </div>
+
+  <div class="principle-card" id="principio5">
+    <div class="principle-number">05</div>
+    <h3 class="principle-title">Compromiso con el bienestar social</h3>
+    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/47089677-b0e5-4c0b-ba72-30b60d01ffdb.png" alt="Bienestar" class="principle-image">
+    <p class="principle-description">
+      La tecnología debe servir para mejorar la calidad de vida de las personas, no solo 
+      para generar ganancias. Hay que tener en cuenta que muchos avances tecnológicos responden 
+      a intereses económicos de empresas que financian la investigación. Sin embargo, como 
+      profesionales tenemos la responsabilidad de crear soluciones que resuelvan problemas 
+      reales, generen oportunidades genuinas y promuevan el progreso sostenible de nuestras 
+      comunidades en México. El impacto social debe ser una prioridad, no solo marketing.
+    </p>
+  </div>
+
+  <div class="principle-card" id="principio6">
+    <div class="principle-number">06</div>
+    <h3 class="principle-title">Justicia y equidad</h3>
+    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/2205865a-a0e6-4177-858a-f8ce91c09d73.png" alt="Justicia" class="principle-image">
+    <p class="principle-description">
+      La justicia implica promover el acceso igualitario a la tecnología sin importar la 
+      condición socioeconómica de las personas. La realidad es que existe una brecha digital 
+      enorme en México, y muchas veces los beneficios de la innovación tecnológica solo llegan 
+      a ciertos sectores privilegiados. Como ingenieros, podemos contribuir a cambiar esto 
+      creando soluciones accesibles, económicas y adaptadas a las necesidades reales de todos 
+      los sectores de la población. La equidad tecnológica no debería ser un privilegio.
+    </p>
+  </div>
+</section>
+
+<!-- Ética Profesional -->
+<section class="section">
+  <div style="text-align: center; margin-bottom: 5rem;">
+    <span class="category-badge">7-10 • Ética Profesional</span>
+    <h2 class="section-header" style="margin-top: 1rem;">
+      <span style="font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700;">Código ACM/IEEE</span>
+    </h2>
+    <p class="tagline">Estándares internacionales para ingenieros de software</p>
+  </div>
+
+  <div class="principle-card" id="principio7">
+    <div class="principle-number">07</div>
+    <h3 class="principle-title">Actuar en interés público</h3>
+    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/ca140934-261a-4473-aa9e-03247722fbf4.png" alt="Interés Público" class="principle-image">
+    <p class="principle-description">
+      Actuar en interés público significa priorizar la seguridad, bienestar y privacidad de 
+      la sociedad por encima de intereses particulares o económicos. Aunque muchas empresas 
+      tienen como eslogan "mejorar la calidad de vida de las personas", en realidad eso suele 
+      ser más marketing que realidad cuando sus decisiones están impulsadas únicamente por 
+      ganancias. El software que creamos debe proteger datos sensibles, prevenir daños y 
+      contribuir genuinamente al bien común, considerando el impacto a largo plazo en la sociedad.
+    </p>
+  </div>
+
+  <div class="principle-card" id="principio8">
+    <div class="principle-number">08</div>
+    <h3 class="principle-title">Servir al cliente y empleador</h3>
+    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/43f6e286-92e6-4abd-b06f-654d5e519d56.png" alt="Cliente" class="principle-image">
+    <p class="principle-description">
+      Servir al cliente y empleador implica cumplir con lealtad sus intereses legítimos, 
+      pero siempre respetando el interés público. Esto significa mantener la confidencialidad, 
+      cumplir nuestros compromisos y comunicar honestamente las capacidades, limitaciones y 
+      riesgos de los proyectos. No se trata de decir lo que el cliente quiere escuchar, sino 
+      lo que necesita saber para tomar decisiones informadas. La honestidad profesional a veces 
+      es incómoda, pero es fundamental para construir relaciones de trabajo basadas en la confianza.
+    </p>
+  </div>
+
+  <div class="principle-card" id="principio9">
+    <div class="principle-number">09</div>
+    <h3 class="principle-title">Garantizar calidad del producto</h3>
+    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/ef78c75e-4f4c-4eea-a7aa-8b005a9a916b.png" alt="Calidad" class="principle-image">
+    <p class="principle-description">
+      Garantizar la calidad del producto significa asegurar que el software cumple los más 
+      altos estándares profesionales, no solo los mínimos aceptables. Esto implica implementar 
+      pruebas rigurosas, mantener documentación completa, escribir código mantenible y seguir 
+      las mejores prácticas de la industria. Creo que la calidad no debería ser negociable, 
+      aunque muchas veces las presiones de tiempo y presupuesto nos empujan a tomar atajos. 
+      Al final, un software de baja calidad termina generando más problemas y costos a largo plazo.
+    </p>
+  </div>
+
+  <div class="principle-card" id="principio10">
+    <div class="principle-number">10</div>
+    <h3 class="principle-title">Mantener juicio independiente</h3>
+    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/dbf02cae-7742-4374-87f8-580dba31a9ee.png" alt="Juicio" class="principle-image">
+    <p class="principle-description">
+      Mantener juicio independiente significa ejercer integridad e independencia técnica en 
+      nuestras decisiones profesionales, incluso cuando enfrentamos presiones comerciales o 
+      políticas. En realidad, esto no siempre es fácil porque las presiones son reales y 
+      constantes. Sin embargo, no debemos permitir que conflictos de interés comprometan 
+      nuestro juicio profesional ni la calidad del trabajo que entregamos. Al final, nuestra 
+      reputación profesional se construye sobre la base de las decisiones técnicas honestas 
+      que tomamos, no sobre compromisos que sabemos que son incorrectos.
+    </p>
+  </div>
+</section>
+
+<!-- Summary -->
+<section class="section section-narrow" style="background: var(--muted);">
+  <div class="section-header">
+    <h2>Un compromiso integral</h2>
+    <p class="tagline">Tres pilares fundamentales de conducta ética</p>
+  </div>
+
+  <div class="summary-grid">
+    <div class="summary-card">
+      <h3>Personal</h3>
+      <p>Integridad, responsabilidad y desarrollo continuo como base de mi carácter profesional</p>
+    </div>
+    <div class="summary-card">
+      <h3>Social</h3>
+      <p>Diversidad, bienestar y justicia como compromiso con la sociedad mexicana</p>
+    </div>
+    <div class="summary-card">
+      <h3>Profesional</h3>
+      <p>Interés público, servicio al cliente, calidad y juicio independiente según ACM/IEEE</p>
+    </div>
+  </div>
+</section>
+
+<!-- Conclusion -->
+<section class="section section-narrow">
+  <div style="text-align: center; padding: 4rem 0;">
+    <h2 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-bottom: 2rem;">
+      La ética trasciende el código
+    </h2>
+    <p style="font-size: clamp(1.125rem, 2vw, 1.5rem); color: #6e6e73; line-height: 1.75; max-width: 800px; margin: 0 auto;">
+      Es un compromiso integral con uno mismo, la sociedad y la profesión. Cada línea de 
+      código que escribimos, cada decisión que tomamos, tiene el poder de impactar vidas. 
+      Que este decálogo sea nuestra guía hacia una práctica profesional responsable, 
+      ética y transformadora.
+    </p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <p>
+    Basado en los códigos de ética de ACM/IEEE para Ingeniería de Software<br>
+    y el Código de Ética del Ingeniero Mexicano<br>
+    <br>
+    Alberto Sánchez • 2026
+  </p>
+</footer>
+
+<script>
+// Navigation menu toggle
+const navToggle = document.getElementById('navToggle');
+const navMenu = document.getElementById('navMenu');
+const navOverlay = document.getElementById('navOverlay');
+const navLinks = document.querySelectorAll('.nav-menu a');
+
+function toggleNav() {
+  navToggle.classList.toggle('active');
+  navMenu.classList.toggle('active');
+  navOverlay.classList.toggle('active');
+}
+
+navToggle.addEventListener('click', toggleNav);
+navOverlay.addEventListener('click', toggleNav);
+
+// Close menu when clicking on a link
+navLinks.forEach(link => {
+  link.addEventListener('click', () => {
+    navToggle.classList.remove('active');
+    navMenu.classList.remove('active');
+    navOverlay.classList.remove('active');
+  });
+});
+
+// Close menu on escape key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+    toggleNav();
+  }
+});
+</script>
+
+</body>
+</html>
+
